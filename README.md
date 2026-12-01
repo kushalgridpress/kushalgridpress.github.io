@@ -1,1 +1,2 @@
-# kushalgridpress.github.io.
+# KushalGrid Press
+Static IAM article hub hosted on GitHub Pages.

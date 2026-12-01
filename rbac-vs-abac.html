@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RBAC vs ABAC: Choosing an Access Control Model | KushalGrid Press</title>
+<meta name="description" content="Role-based (RBAC) versus attribute-based (ABAC) access control explained, with strengths, weaknesses and when a hybrid model makes sense.">
+<link rel="canonical" href="https://kushalgridpress.github.io/rbac-vs-abac.html">
+<meta property="og:type" content="website"><meta property="og:title" content="RBAC vs ABAC: Choosing an Access Control Model | KushalGrid Press"><meta property="og:description" content="Role-based (RBAC) versus attribute-based (ABAC) access control explained, with strengths, weaknesses and when a hybrid model makes sense."><meta property="og:url" content="https://kushalgridpress.github.io/rbac-vs-abac.html">
+<link rel="stylesheet" href="/style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "RBAC vs ABAC: Choosing an Access Control Model", "description": "Role-based (RBAC) versus attribute-based (ABAC) access control explained, with strengths, weaknesses and when a hybrid model makes sense.", "author": {"@type": "Organization", "name": "KushalGrid Press"}, "datePublished": "2026-12-01", "dateModified": "2026-12-01", "mainEntityOfPage": "https://kushalgridpress.github.io/rbac-vs-abac.html"}</script></head>
+<body><nav><div class="wrap"><a class="brand" href="/">KushalGrid Press</a><a href="/articles.html">Articles</a><a href="/#books">Books</a></div></nav><main class="wrap"><h1>RBAC vs ABAC: Choosing an Access Control Model</h1><p class='meta'>By KushalGrid Prep Team &middot; 2026-12-01</p><p class="lead">Access control models decide <em>who can do what</em>. RBAC and ABAC are the two you will meet most, and the right answer is often a combination.</p>
+<h2>RBAC: role-based access control</h2>
+<p>Permissions are attached to roles (for example "Accounts Payable Clerk"), and users are assigned roles. It is simple to understand, easy to audit, and maps naturally to job functions. The weakness is <strong>role explosion</strong>: as exceptions pile up, organizations end up with hundreds of narrowly scoped roles that nobody can reason about.</p>
+<h2>ABAC: attribute-based access control</h2>
+<p>Decisions are made by evaluating policies against attributes of the subject (department, clearance), the resource (classification, owner), the action, and the environment (time, location, device posture). ABAC is far more expressive and handles context, but policies are harder to write, test and audit, and it needs reliable attribute data.</p>
+<table><tr><th></th><th>RBAC</th><th>ABAC</th></tr>
+<tr><td>Decision basis</td><td>User's assigned roles</td><td>Policies over attributes</td></tr>
+<tr><td>Granularity</td><td>Coarse to medium</td><td>Fine-grained, contextual</td></tr>
+<tr><td>Complexity</td><td>Low at start, grows with roles</td><td>Higher up front</td></tr>
+<tr><td>Auditability</td><td>Straightforward</td><td>Needs good policy tooling</td></tr>
+<tr><td>Best for</td><td>Stable job functions</td><td>Dynamic, context-heavy access</td></tr></table>
+<h2>The hybrid approach</h2>
+<p>A common pattern is to use roles for broad entitlements and attributes to add constraints, such as "managers may approve expenses, but only for their own department and only below a set limit." Relationship-based models (ReBAC), which grant access based on relationships such as ownership or sharing, are a third option worth knowing for collaboration-style applications.</p>
+<h2>Practical advice</h2>
+<ul><li>Start with RBAC and keep the role catalog governed.</li><li>Add attribute conditions where roles alone create exceptions.</li><li>Externalize policy decisions so they can be reviewed and changed without redeploying applications.</li></ul><div class="cta"><strong>Go deeper with the full series</strong><p>The Identity &amp; Access Management Architecture Series covers these topics in depth, with architecture patterns and exam-focused review. </p><a class="btn" href="/#books">Buy the books on Amazon</a></div></main><footer><div class="wrap">&copy; 2026 KushalGrid Press. Our ebooks are available exclusively on Amazon Kindle; buttons link to Amazon product pages. Articles on this site are original educational content and are not excerpts from the books. Amazon and Kindle are trademarks of Amazon.com, Inc. or its affiliates.</div></footer></body></html>
