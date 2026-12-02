@@ -1,0 +1,20 @@
+title: RBAC vs ABAC: Choosing an Access Control Model
+description: Role-based (RBAC) versus attribute-based (ABAC) access control explained, with strengths, weaknesses and when a hybrid model makes sense.
+date: 2026-12-01
+book: v3
+---
+<p class="lead">Access control models decide <em>who can do what</em>. RBAC and ABAC are the two you will meet most, and the right answer is often a combination.</p>
+<h2>RBAC: role-based access control</h2>
+<p>Permissions are attached to roles (for example "Accounts Payable Clerk"), and users are assigned roles. It is simple to understand, easy to audit, and maps naturally to job functions. The weakness is <strong>role explosion</strong>: as exceptions pile up, organizations end up with hundreds of narrowly scoped roles that nobody can reason about.</p>
+<h2>ABAC: attribute-based access control</h2>
+<p>Decisions are made by evaluating policies against attributes of the subject (department, clearance), the resource (classification, owner), the action, and the environment (time, location, device posture). ABAC is far more expressive and handles context, but policies are harder to write, test and audit, and it needs reliable attribute data.</p>
+<table><tr><th></th><th>RBAC</th><th>ABAC</th></tr>
+<tr><td>Decision basis</td><td>User's assigned roles</td><td>Policies over attributes</td></tr>
+<tr><td>Granularity</td><td>Coarse to medium</td><td>Fine-grained, contextual</td></tr>
+<tr><td>Complexity</td><td>Low at start, grows with roles</td><td>Higher up front</td></tr>
+<tr><td>Auditability</td><td>Straightforward</td><td>Needs good policy tooling</td></tr>
+<tr><td>Best for</td><td>Stable job functions</td><td>Dynamic, context-heavy access</td></tr></table>
+<h2>The hybrid approach</h2>
+<p>A common pattern is to use roles for broad entitlements and attributes to add constraints, such as "managers may approve expenses, but only for their own department and only below a set limit." Relationship-based models (ReBAC), which grant access based on relationships such as ownership or sharing, are a third option worth knowing for collaboration-style applications.</p>
+<h2>Practical advice</h2>
+<ul><li>Start with RBAC and keep the role catalog governed.</li><li>Add attribute conditions where roles alone create exceptions.</li><li>Externalize policy decisions so they can be reviewed and changed without redeploying applications.</li></ul>

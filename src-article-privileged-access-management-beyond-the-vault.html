@@ -1,0 +1,31 @@
+title: Privileged Access Management: Why Buying a Vault Is Not Enough
+description: Why a PAM tool alone does not secure privileged access, and the architectural questions to answer before and after you deploy one.
+date: 2026-12-29
+book: v5
+---
+<p class="lead">Privileged accounts can change everything: create users, read all data, switch off logging. Many organizations respond by buying a Privileged Access Management (PAM) product. A good product helps, but it solves only part of the problem.</p>
+<h2>What a PAM tool does well</h2>
+<ul>
+<li>Stores privileged credentials in a vault and rotates them.</li>
+<li>Records and controls privileged sessions.</li>
+<li>Provides workflows to request and approve elevated access.</li>
+</ul>
+<h2>What a tool cannot decide for you</h2>
+<ul>
+<li><strong>Which accounts are privileged.</strong> Domain admins are obvious. Cloud administrators, pipeline credentials and database owners are often missed.</li>
+<li><strong>Who owns each account.</strong> An account with no owner is an account nobody reviews.</li>
+<li><strong>How much access is too much.</strong> Standing administrator rights are the problem; a vault that protects standing rights still leaves them standing.</li>
+<li><strong>What happens in an emergency.</strong> A break-glass credential used at 2 a.m. needs a documented process, alerts and a review afterwards.</li>
+</ul>
+<h2>Five questions to ask about your own environment</h2>
+<ol>
+<li>Do we have a complete inventory of privileged accounts, including cloud and machine accounts?</li>
+<li>Does every one have a named owner and a business reason?</li>
+<li>Where can we replace permanent admin rights with just-in-time elevation that expires?</li>
+<li>Are non-human identities such as service accounts, keys and tokens covered, not only people?</li>
+<li>Could we show an auditor, within an hour, who used privileged access last month and why?</li>
+</ol>
+<h2>Start small</h2>
+<p>You do not have to cover everything at once. Pick the highest-impact accounts, such as the ones that control your directory and your cloud tenants, and apply ownership, vaulting and just-in-time access there first. Then expand outward.</p>
+<h2>Evidence matters as much as control</h2>
+<p>A control you cannot prove is a control that auditors, boards and insurers will not give you credit for. Design the evidence, such as logs, approvals and review records, at the same time as the control itself.</p>

@@ -1,0 +1,21 @@
+title: OAuth 2.0 vs OpenID Connect vs SAML: What's the Difference?
+description: A clear comparison of OAuth 2.0, OpenID Connect and SAML 2.0: what each does, how they differ, and when to use which in IAM architecture.
+date: 2026-12-01
+book: v6
+---
+<p class="lead">These three standards come up in every identity project and are constantly confused. The short version: OAuth 2.0 is about <em>authorization</em>, OpenID Connect adds <em>authentication</em> on top of it, and SAML is an older XML-based approach to <em>federated single sign-on</em>.</p>
+<h2>OAuth 2.0: delegated authorization</h2>
+<p>OAuth 2.0 lets an application obtain limited access to a resource on a user's behalf without ever seeing the user's password. The authorization server issues an <strong>access token</strong> with specific scopes, and the client presents it to an API. OAuth on its own does not tell the app who the user is; it only says what the token holder may do.</p>
+<h2>OpenID Connect: identity on top of OAuth</h2>
+<p>OpenID Connect (OIDC) is a thin identity layer built on OAuth 2.0. It adds an <strong>ID token</strong> (a signed JWT carrying claims about the authentication event and the user) and a standard UserInfo endpoint. When you click "Sign in with Google" in a modern web or mobile app, you are almost certainly using OIDC.</p>
+<h2>SAML 2.0: enterprise web SSO</h2>
+<p>SAML exchanges signed XML <strong>assertions</strong> between an identity provider (IdP) and a service provider (SP). It dominates older enterprise SaaS integrations and browser-based workforce SSO. It is verbose and not well suited to native mobile apps or APIs, but it is mature and widely supported.</p>
+<h2>Side-by-side comparison</h2>
+<table><tr><th></th><th>OAuth 2.0</th><th>OpenID Connect</th><th>SAML 2.0</th></tr>
+<tr><td>Primary purpose</td><td>Authorization (API access)</td><td>Authentication (login)</td><td>Authentication / SSO</td></tr>
+<tr><td>Token format</td><td>Access token (opaque or JWT)</td><td>ID token (JWT)</td><td>XML assertion</td></tr>
+<tr><td>Typical clients</td><td>APIs, web, mobile, services</td><td>Web, SPA, mobile</td><td>Browser-based enterprise apps</td></tr>
+<tr><td>Era</td><td>Modern</td><td>Modern</td><td>Established / legacy-heavy</td></tr></table>
+<h2>Which should you choose?</h2>
+<ul><li>New application needing user login: <strong>OIDC</strong>.</li><li>Calling a protected API or granting scoped access: <strong>OAuth 2.0</strong> (often together with OIDC).</li><li>Integrating with an enterprise SaaS tool that only supports it: <strong>SAML</strong>.</li></ul>
+<p>In practice, most organizations run all three behind a central identity provider that translates between them.</p>

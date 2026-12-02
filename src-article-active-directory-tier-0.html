@@ -1,0 +1,30 @@
+title: Active Directory Tier 0: What It Is and Why Attackers Aim for It
+description: What Tier 0 means in Active Directory security, which assets belong in it, and practical controls to protect the systems that control identity.
+date: 2027-01-05
+book: v7
+---
+<p class="lead">In Active Directory security, <strong>Tier 0</strong> means the assets that control identity for the whole environment. If an attacker controls Tier 0, they control everything that trusts the directory. That is why it is the most valuable target in many enterprise networks.</p>
+<h2>What belongs in Tier 0</h2>
+<ul>
+<li>Domain controllers, and anything that can administer them.</li>
+<li>Highly privileged directory accounts and groups, such as Domain Admins and Enterprise Admins.</li>
+<li>Certificate authorities that issue trusted certificates (for example AD Certificate Services).</li>
+<li>Identity synchronization and federation servers that connect the directory to cloud services.</li>
+<li>Backups of domain controllers, and the management systems that hold their credentials.</li>
+</ul>
+<p>The test is simple: if compromising this asset lets an attacker take over the directory, it belongs in Tier 0.</p>
+<h2>Why a lower tier can break a higher one</h2>
+<p>Security of Tier 0 depends on what touches it. If an administrator signs in to a regular workstation with a Tier 0 account, their credentials can be left behind on that machine, and an attacker who controls the workstation may reuse them. Control flows both ways: anything that can <em>manage</em> Tier 0 is effectively Tier 0 too.</p>
+<h2>Practical controls</h2>
+<ul>
+<li><strong>Separate administrative accounts</strong> for Tier 0 work, never used for email or browsing.</li>
+<li><strong>Dedicated, hardened admin workstations</strong> for Tier 0 administration.</li>
+<li><strong>Block Tier 0 logons</strong> on servers and workstations in lower tiers.</li>
+<li><strong>Monitor changes</strong> to privileged groups, domain controller settings and certificate templates, and alert on them.</li>
+<li><strong>Review certificate templates and delegations</strong> for settings that let ordinary users gain more power than intended.</li>
+<li><strong>Patch domain controllers promptly</strong> and test directory recovery before you need it.</li>
+</ul>
+<h2>Hybrid environments</h2>
+<p>If your directory synchronizes with a cloud identity service, the sync service and its accounts also become part of Tier 0, because a compromise there can reach the cloud as well. Include them in your inventory and your monitoring.</p>
+<h2>Where to begin</h2>
+<p>List what is in your Tier 0, find out who can administer it, and look for the shortest path from an ordinary user or laptop to those assets. Closing that path is usually the most valuable single piece of directory security work.</p>

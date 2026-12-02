@@ -1,0 +1,29 @@
+title: PEP, PDP, PIP and PAP: The Four Parts of Authorization Architecture
+description: A plain-English guide to the policy enforcement, decision, information and administration points that make up a modern authorization architecture.
+date: 2026-12-15
+book: v3
+---
+<p class="lead">If permission checks are scattered through your code, nobody can answer a simple question: who is allowed to do what, and why? A cleaner design splits authorization into four roles. Their names come from the XACML standard and are now widely used in access control architecture.</p>
+<h2>The four components</h2>
+<table><tr><th>Component</th><th>Full name</th><th>Job</th></tr>
+<tr><td><strong>PEP</strong></td><td>Policy Enforcement Point</td><td>Sits in front of the resource, asks for a decision, and enforces it</td></tr>
+<tr><td><strong>PDP</strong></td><td>Policy Decision Point</td><td>Evaluates the policy and returns permit or deny</td></tr>
+<tr><td><strong>PIP</strong></td><td>Policy Information Point</td><td>Supplies the attributes the decision needs, such as department or data classification</td></tr>
+<tr><td><strong>PAP</strong></td><td>Policy Administration Point</td><td>Where policies are written, reviewed, stored and versioned</td></tr></table>
+<h2>A simple example</h2>
+<p>A banking API receives a request to view an account. The gateway (the PEP) pauses the request and asks the PDP: may this user perform "view" on this account? The PDP loads the policy that the team maintains in the PAP, and asks the PIP for facts such as the user's role and the account's owner. It replies "permit" or "deny", and the gateway enforces the answer.</p>
+<h2>Why split things up?</h2>
+<ul>
+<li><strong>One place for rules.</strong> Change a policy once instead of editing ten services.</li>
+<li><strong>Testable.</strong> Policies can be tested and reviewed like any other critical code.</li>
+<li><strong>Auditable.</strong> Every decision can be logged in the same format.</li>
+</ul>
+<h2>Design choices that matter</h2>
+<ul>
+<li><strong>Fail closed.</strong> If the PDP cannot be reached, the safe default is usually deny, with a deliberate exception process for critical systems.</li>
+<li><strong>Cache carefully.</strong> Caching decisions improves speed, but long cache times mean revoked access lingers. Keep them short and make them explicit.</li>
+<li><strong>Trust the PEP's position.</strong> Enforcement must happen where it cannot be bypassed, not only in the user interface.</li>
+<li><strong>Log decisions.</strong> Record who asked, what was decided and which policy version applied.</li>
+</ul>
+<h2>You do not need every component as a separate product</h2>
+<p>In a small system the four roles may live in one library. What matters is that the roles stay <em>separate in design</em>, so you can grow, test and audit them later.</p>

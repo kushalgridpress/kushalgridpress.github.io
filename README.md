@@ -4,7 +4,7 @@ Static IAM article hub hosted on GitHub Pages. A daily GitHub Actions job (`.git
 
 ## Add a new article
 
-Create a file in `content/articles/`, for example `my-topic.html`:
+Create a file in the main folder named `src-article-` plus your topic, for example `src-article-my-topic.html`:
 
 ```
 title: Your article title

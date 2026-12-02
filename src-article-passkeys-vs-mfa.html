@@ -1,0 +1,26 @@
+title: Passkeys vs MFA: What Is the Difference and Which Should You Use?
+description: Passkeys and multi-factor authentication compared: how each works, which attacks they stop, and how to roll out phishing-resistant sign-in.
+date: 2026-12-08
+book: v2
+---
+<p class="lead">Multi-factor authentication (MFA) and passkeys are often described as rivals. They are not quite the same kind of thing. MFA is a <em>principle</em>: prove who you are with more than one type of evidence. A passkey is a specific <em>technology</em> that can deliver strong authentication without a password at all.</p>
+<h2>How traditional MFA works</h2>
+<p>MFA combines factors from different categories: something you know (a password), something you have (a phone or hardware key) and something you are (a fingerprint or face). The common setup is a password plus a one-time code from an app or SMS, or a push approval on your phone.</p>
+<p>It is a big improvement over passwords alone, but not all MFA is equal. Codes and push approvals can still be stolen by <strong>phishing</strong>: a convincing fake sign-in page relays what the user types to the real site in real time. SMS codes can be hijacked through SIM swapping, and attackers sometimes flood a user with push prompts until they approve one by accident.</p>
+<h2>How passkeys work</h2>
+<p>Passkeys are built on the FIDO2 and WebAuthn standards. When you register, your device creates a key pair. The <strong>private key stays on your device</strong> (or in a synced credential store), and the website only keeps the public key. To sign in, your device proves it holds the private key after you unlock it with a fingerprint, face or device PIN.</p>
+<p>Two properties make this powerful. The credential is tied to the real website address, so it simply will not work on a fake site. And there is no shared secret on the server to steal and reuse.</p>
+<h2>Side by side</h2>
+<table><tr><th></th><th>Password + SMS or app code</th><th>Passkey</th></tr>
+<tr><td>Phishing resistance</td><td>Weak to moderate</td><td>Strong</td></tr>
+<tr><td>Secret stored on server</td><td>Password hash</td><td>Public key only</td></tr>
+<tr><td>User effort</td><td>Type password and code</td><td>Unlock device</td></tr>
+<tr><td>Main weakness</td><td>Phishing, SIM swap, prompt fatigue</td><td>Device loss and account recovery</td></tr></table>
+<h2>Which should you use?</h2>
+<ul>
+<li><strong>Administrators and other high-risk users:</strong> use phishing-resistant methods first, meaning passkeys or hardware security keys.</li>
+<li><strong>Everyone else:</strong> enforce MFA everywhere now, and move to passkeys as application support allows.</li>
+<li><strong>Retire SMS codes</strong> for sensitive access where you can.</li>
+</ul>
+<h2>Do not forget recovery</h2>
+<p>Attackers often skip the strong sign-in and go for the recovery path instead. If a help desk will reset a passkey after a friendly phone call, the whole design is only as strong as that call. Define identity checks for recovery, log every reset, and notify the user when one happens.</p>

@@ -1,0 +1,18 @@
+title: What Is a Federation Trust? Four Decisions Before You Trust an Identity Provider
+description: Federation means trusting an identity provider you do not control. Four architecture decisions to make before you set up SSO with a partner or provider.
+date: 2027-01-12
+book: v6
+---
+<p class="lead">Single sign-on across organizations rests on a federation trust: one party agrees to accept sign-in decisions made by another. Setting it up takes minutes. Governing it takes thought, because every trust relationship is a decision to rely on a party you do not control.</p>
+<h2>1. Who is trusted to say what?</h2>
+<p>An identity provider (IdP) can assert who a user is. That does not mean it should be trusted to assert everything, such as roles, group memberships or permission levels in your application. Decide which claims you accept from which source, and ignore the rest.</p>
+<h2>2. How strong was the sign-in?</h2>
+<p>A password and a phishing-resistant hardware key are not the same assurance. Ask the provider to state how the user authenticated, and require stronger methods for sensitive applications. Step-up authentication lets you ask for more only when it matters.</p>
+<h2>3. For how long, and under what conditions?</h2>
+<p>Trust is not permanent. Signing keys and metadata must be rotated and refreshed, assertions and tokens should be short-lived, and every trust relationship should have an owner and a review date. A federation nobody owns is a federation nobody maintains.</p>
+<h2>4. What happens when the trust fails?</h2>
+<p>If a partner's identity provider is compromised, or its signing key leaks, how quickly can you cut it off? Have a runbook ready: how to disable the trust, which users are affected, and how business continues in the meantime.</p>
+<h2>SAML or OpenID Connect?</h2>
+<p>Both can carry a trust relationship. SAML is common for older enterprise web applications, and OpenID Connect suits modern web, mobile and API scenarios. The protocol matters less than the four decisions above. See our <a href="/oauth-vs-oidc-vs-saml.html">comparison of OAuth, OpenID Connect and SAML</a> for the differences.</p>
+<h2>Keep a register</h2>
+<p>A simple list of every federation trust, with its owner, what it is trusted for, the assurance required and the review date, turns an invisible risk into something you can manage and audit.</p>

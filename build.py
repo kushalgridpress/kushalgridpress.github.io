@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the KushalGrid Press static site.
 
-Articles live in content/articles/*.html. Each starts with a small header
+Articles live in files named src-article-<name>.html in the same folder as this script. Each starts with a small header
 (title, description, date, book), a line containing only '---', then the
 article body in HTML. An article is published once its date is today or
 earlier, so future-dated articles go live automatically when the daily
@@ -45,11 +45,11 @@ COMPANIONS = [
 ]
 TOOLS = [
     ("tool-access-control-model-picker.html", "Which Access Control Model Fits You? RBAC, ABAC or ReBAC",
-     "Free six-question tool that suggests whether RBAC, ABAC or ReBAC fits your organisation, with notes on what to plan for.", "tool1.html", True),
+     "Free six-question tool that suggests whether RBAC, ABAC or ReBAC fits your organisation, with notes on what to plan for.", "src-tool-1.html", True),
     ("tool-iam-maturity-self-assessment.html", "IAM Maturity Self-Assessment",
-     "Free 14-question self-check across authentication, authorization, lifecycle, privileged access, federation, directory and governance.", "tool2.html", True),
+     "Free 14-question self-check across authentication, authorization, lifecycle, privileged access, federation, directory and governance.", "src-tool-2.html", True),
     ("tool-leaver-access-removal-checklist.html", "Employee Leaver Access Removal Checklist",
-     "Free printable checklist for removing a leaver's access completely, with progress tracking and a follow-up check.", "tool3.html", False),
+     "Free printable checklist for removing a leaver's access completely, with progress tracking and a follow-up check.", "src-tool-3.html", False),
 ]
 
 # ---------- styling and layout ----------
@@ -152,13 +152,13 @@ def load_article(path):
         if ":" in line:
             k, v = line.split(":", 1)
             meta[k.strip()] = v.strip()
-    meta["slug"] = os.path.splitext(os.path.basename(path))[0]
+    meta["slug"] = os.path.splitext(os.path.basename(path))[0][len("src-article-"):]
     meta["body"] = body.strip()
     meta["date_obj"] = datetime.date.fromisoformat(meta["date"])
     return meta
 
 
-articles = [load_article(p) for p in glob.glob("content/articles/*.html")]
+articles = [load_article(p) for p in glob.glob("src-article-*.html")]
 published = sorted([a for a in articles if a["date_obj"] <= TODAY],
                    key=lambda a: a["date_obj"], reverse=True)
 queued = sorted([a for a in articles if a["date_obj"] > TODAY], key=lambda a: a["date_obj"])
@@ -189,7 +189,7 @@ urls.append((page("articles.html", "IAM Articles and Guides | KushalGrid Press",
 
 # ---------- tools ----------
 for fn, t, d, frag, with_cta in TOOLS:
-    body = open("content/tools/" + frag, encoding="utf-8").read()
+    body = open(frag, encoding="utf-8").read()
     ld = '<script type="application/ld+json">' + json.dumps({
         "@context": "https://schema.org", "@type": "WebApplication", "name": t, "description": d,
         "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "url": BASE + "/" + fn,

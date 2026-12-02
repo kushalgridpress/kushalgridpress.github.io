@@ -1,0 +1,21 @@
+title: Zero Trust and IAM: Why Identity Is the New Perimeter
+description: How Zero Trust architecture depends on identity and access management: MFA, least privilege, conditional access and continuous verification.
+date: 2026-12-01
+book: v1
+---
+<p class="lead">Zero Trust replaces the idea of a trusted internal network with a simple rule: never trust, always verify. Because users, devices and workloads now sit everywhere, <strong>identity becomes the main control point</strong>.</p>
+<h2>What Zero Trust actually means</h2>
+<p>NIST SP 800-207 describes Zero Trust as moving defenses from network perimeters to focus on users, assets and resources. No request is trusted just because of where it comes from; each access decision is evaluated explicitly, per session.</p>
+<h2>Where IAM fits</h2>
+<ul>
+<li><strong>Strong authentication:</strong> phishing-resistant MFA (such as FIDO2/passkeys) for workforce and privileged users.</li>
+<li><strong>Least privilege:</strong> grant only the access needed, for only as long as needed, using just-in-time elevation for admin rights.</li>
+<li><strong>Conditional access:</strong> evaluate risk signals such as device health, location and behavior before granting access.</li>
+<li><strong>Continuous verification:</strong> re-evaluate sessions and revoke access when risk changes.</li>
+<li><strong>Identity governance:</strong> regular access reviews, joiner-mover-leaver automation and removal of orphaned accounts.</li>
+<li><strong>Privileged access management:</strong> vault credentials, record sessions and eliminate standing admin access.</li>
+</ul>
+<h2>Non-human identities matter too</h2>
+<p>Service accounts, API keys and workload identities usually outnumber human users. A Zero Trust program should inventory them, rotate or replace long-lived secrets with short-lived credentials, and give each workload its own scoped identity.</p>
+<h2>A sensible starting order</h2>
+<ol><li>Consolidate on a central identity provider with SSO.</li><li>Enforce MFA everywhere, starting with admins.</li><li>Clean up excessive privileges and stale accounts.</li><li>Add device posture and risk-based conditional access.</li><li>Extend controls to workloads and APIs.</li></ol>

@@ -1,0 +1,22 @@
+title: Joiner-Mover-Leaver: Seven Mistakes That Leave Access Behind
+description: Common joiner-mover-leaver (JML) mistakes in identity lifecycle management, and practical fixes that stop old access from lingering.
+date: 2026-12-22
+book: v4
+---
+<p class="lead">Most organizations can say they have a joiner-mover-leaver (JML) process. Far fewer can prove that a leaver's access was actually removed everywhere. These seven mistakes are where access usually gets left behind.</p>
+<h2>1. No single source of truth</h2>
+<p>If HR, IT and managers each keep their own list of who works where, the lists drift apart. <strong>Fix:</strong> choose an authoritative source, usually HR for employees, and drive changes from it.</p>
+<h2>2. Treating a closed ticket as proof</h2>
+<p>A ticket saying "access removed" only shows that someone clicked a button. <strong>Fix:</strong> verify independently, for example by checking the target systems against the list of current staff.</p>
+<h2>3. Movers keep everything</h2>
+<p>When someone changes role, the new access is added but the old access stays. Over the years this builds up into excessive privilege, often called access creep. <strong>Fix:</strong> on every move, work out what should be added <em>and</em> what should be removed.</p>
+<h2>4. Forgetting apps outside single sign-on</h2>
+<p>Disabling the directory account does not touch a SaaS tool that has its own local login. <strong>Fix:</strong> keep an application inventory that marks which apps have local accounts, and include them in the leaver steps.</p>
+<h2>5. API keys, tokens and service accounts</h2>
+<p>A person may have created keys and automation that keep working after they leave. <strong>Fix:</strong> record an owner for every key and service account, and reassign or rotate them on departure.</p>
+<h2>6. Sessions that outlive the account</h2>
+<p>Disabling an account does not always end sessions that are already open or tokens that are still valid. <strong>Fix:</strong> revoke sessions and refresh tokens as part of the leaver process, and keep token lifetimes short.</p>
+<h2>7. Contractors, rehires and dual roles</h2>
+<p>Special cases are handled by hand, so they are handled inconsistently. <strong>Fix:</strong> give contractors an end date at the time they are onboarded, and design explicit rules for rehires and people with two roles.</p>
+<h2>Keep the evidence</h2>
+<p>Auditors do not just ask whether a process exists; they ask for proof. Record who did each step and when, and re-check a few weeks after departure that no active sign-ins remain. You can use our free <a href="/tool-leaver-access-removal-checklist.html">leaver access removal checklist</a> as a starting point.</p>
