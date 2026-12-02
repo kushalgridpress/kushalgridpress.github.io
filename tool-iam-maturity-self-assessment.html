@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IAM Maturity Self-Assessment | KushalGrid Press</title>
+<meta name="description" content="Free 14-question self-check across authentication, authorization, lifecycle, privileged access, federation, directory and governance.">
+<link rel="canonical" href="https://kushalgridpress.github.io/tool-iam-maturity-self-assessment.html">
+<meta property="og:type" content="website"><meta property="og:title" content="IAM Maturity Self-Assessment | KushalGrid Press"><meta property="og:description" content="Free 14-question self-check across authentication, authorization, lifecycle, privileged access, federation, directory and governance."><meta property="og:url" content="https://kushalgridpress.github.io/tool-iam-maturity-self-assessment.html">
+<link rel="stylesheet" href="/style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "IAM Maturity Self-Assessment", "description": "Free 14-question self-check across authentication, authorization, lifecycle, privileged access, federation, directory and governance.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "url": "https://kushalgridpress.github.io/tool-iam-maturity-self-assessment.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://kushalgridpress.github.io/#org"}}</script></head>
+<body><nav><div class="wrap"><a class="brand" href="/">KushalGrid Press</a><a href="/tools.html">Free Tools</a><a href="/articles.html">Articles</a><a href="/#books">Books</a></div></nav><main class="wrap"><h1>IAM Maturity Self-Assessment</h1>
+<p class="lead">Rate 14 statements across seven areas of identity and access management. You get a score for each area and a pointer to where to focus first. It runs in your browser, and nothing is stored or sent anywhere.</p>
+<form id="af" class="noprint"></form>
+<p><button class="btn" id="go" type="button">Show my results</button> <span id="msg" class="note" role="alert"></span></p>
+<div id="out" class="result" hidden aria-live="polite"></div>
+<p class="note">Choose the answer that matches what is true today, not what is planned. This is a quick self-check to help prioritise, not a formal audit.</p>
+
+<script>
+var D=[
+{k:"auth",n:"Authentication",b:["Authentication Architecture","B0HN7CW1JC"],tip:"Prioritise MFA on admin and remote access first, then add phishing-resistant methods such as passkeys for high-risk users.",
+ s:["MFA is enforced for all remote access and all administrator accounts.","Phishing-resistant methods (passkeys or FIDO2) are available for high-risk users."]},
+{k:"authz",n:"Authorization",b:["Authorization & Access Control Architecture","B0HP6WG78S"],tip:"Move rules out of scattered application code into explicit roles or policies, and review them on a schedule.",
+ s:["Access rules are defined as explicit roles or policies, not scattered permission checks in code.","Roles and permissions follow least privilege and are reviewed regularly."]},
+{k:"life",n:"Identity lifecycle",b:["Identity Lifecycle Management","B0HQ6G58R2"],tip:"Drive joiner, mover and leaver changes from an authoritative source, and verify removals instead of trusting that a ticket closed.",
+ s:["Joiner, mover and leaver changes are driven by an authoritative source such as HR.","When someone leaves, we can prove access was removed everywhere, including SaaS apps, API keys and sessions."]},
+{k:"priv",n:"Privileged access",b:["Privileged Access Management","B0HS193SLK"],tip:"Inventory privileged accounts, vault their credentials and replace standing admin rights with time-limited elevation.",
+ s:["Privileged accounts are inventoried and owned, with credentials vaulted and no shared admin passwords.","Admin access is time-limited (just in time) and privileged sessions are logged."]},
+{k:"fed",n:"Federation and SSO",b:["Federation & Single Sign-On Architecture","B0HSL3SZZ9"],tip:"Give every trust relationship an owner, and review signing keys, metadata and released attributes regularly.",
+ s:["Most business applications sign in through a central identity provider with single sign-on.","Every federation trust has a named owner, and signing keys and metadata are reviewed and rotated."]},
+{k:"dir",n:"Directory services",b:["Directory Services & Enterprise Identity","B0HFR8B345"],tip:"Protect Tier 0 assets, monitor changes to privileged groups and test directory recovery.",
+ s:["Our directory is hardened, and the assets that control it (Tier 0) are protected and monitored.","We have tested directory recovery and routinely check replication and backup health."]},
+{k:"gov",n:"Governance and monitoring",b:["Identity & Access Management Architecture Fundamentals","B0H7VXG6XL"],tip:"Centralise identity logs and run access reviews on a schedule, acting on what they find.",
+ s:["Sign-ins, access decisions and admin changes are logged centrally and reviewed.","Access certifications run on a schedule and findings are acted on."]}
+];
+var OPT=["Not in place","Partly in place","Mostly in place","Fully in place and checked"];
+var f=document.getElementById("af"),n=0;
+D.forEach(function(d,di){
+ var h=document.createElement("h2");h.textContent=d.n;f.appendChild(h);
+ d.s.forEach(function(st,si){
+  var fs=document.createElement("fieldset"),lg=document.createElement("legend");
+  lg.textContent=st;fs.appendChild(lg);
+  OPT.forEach(function(o,v){
+   var l=document.createElement("label"),i=document.createElement("input");
+   i.type="radio";i.name="s"+di+"_"+si;i.value=v;l.appendChild(i);l.appendChild(document.createTextNode(o));fs.appendChild(l);
+  });
+  f.appendChild(fs);
+ });
+});
+function level(p){return p<25?"Initial":p<50?"Developing":p<75?"Defined":"Managed";}
+document.getElementById("go").onclick=function(){
+ var res=[],tot=0;
+ for(var di=0;di<D.length;di++){
+  var sum=0;
+  for(var si=0;si<2;si++){
+   var c=f.querySelector('input[name="s'+di+'_'+si+'"]:checked');
+   if(!c){document.getElementById("msg").textContent="Please answer every statement ("+D[di].n+" is incomplete).";return;}
+   sum+=+c.value;
+  }
+  res.push({d:D[di],p:Math.round(100*sum/6)});tot+=sum;
+ }
+ document.getElementById("msg").textContent="";
+ var overall=Math.round(100*tot/(D.length*6));
+ var h='<h2>Overall: '+level(overall)+' ('+overall+'%)</h2>';
+ h+='<p class="note">Levels: Initial (under 25%), Developing (25 to 49%), Defined (50 to 74%), Managed (75% and above).</p><h3>By area</h3>';
+ res.forEach(function(r){h+='<div class="row"><span>'+r.d.n+'</span><div class="bar"><span style="width:'+r.p+'%"></span></div><span>'+r.p+'%</span></div>';});
+ var low=res.slice().sort(function(a,b){return a.p-b.p;}).slice(0,2);
+ h+='<h3>Where to focus first</h3><ul>';
+ low.forEach(function(r){h+='<li><strong>'+r.d.n+' ('+r.p+'%).</strong> '+r.d.tip+' Related reading: <a href="https://www.amazon.com/dp/'+r.d.b[1]+'" rel="noopener" target="_blank">'+r.d.b[0]+'</a> on Amazon.</li>';});
+ h+='</ul><p class="noprint"><button class="btn" type="button" onclick="window.print()">Print or save as PDF</button></p>';
+ var o=document.getElementById("out");o.innerHTML=h;o.hidden=false;o.scrollIntoView({behavior:"smooth"});
+};
+</script>
+<div class="cta"><strong>Go deeper with the full series</strong><p>The Identity &amp; Access Management Architecture Series covers these topics in depth, with architecture patterns and exam-focused review.</p><a class="btn" href="/#books">Buy the books on Amazon</a></div></main><footer><div class="wrap">&copy; 2026 KushalGrid Press. Our ebooks are available exclusively on Amazon Kindle; buttons link to Amazon product pages. Articles and tools on this site are original educational content and are not excerpts from the books. Amazon and Kindle are trademarks of Amazon.com, Inc. or its affiliates.</div></footer></body></html>

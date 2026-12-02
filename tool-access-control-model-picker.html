@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which Access Control Model Fits You? RBAC, ABAC or ReBAC | KushalGrid Press</title>
+<meta name="description" content="Free six-question tool that suggests whether RBAC, ABAC or ReBAC fits your organisation, with notes on what to plan for.">
+<link rel="canonical" href="https://kushalgridpress.github.io/tool-access-control-model-picker.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Which Access Control Model Fits You? RBAC, ABAC or ReBAC | KushalGrid Press"><meta property="og:description" content="Free six-question tool that suggests whether RBAC, ABAC or ReBAC fits your organisation, with notes on what to plan for."><meta property="og:url" content="https://kushalgridpress.github.io/tool-access-control-model-picker.html">
+<link rel="stylesheet" href="/style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Which Access Control Model Fits You? RBAC, ABAC or ReBAC", "description": "Free six-question tool that suggests whether RBAC, ABAC or ReBAC fits your organisation, with notes on what to plan for.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "url": "https://kushalgridpress.github.io/tool-access-control-model-picker.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://kushalgridpress.github.io/#org"}}</script></head>
+<body><nav><div class="wrap"><a class="brand" href="/">KushalGrid Press</a><a href="/tools.html">Free Tools</a><a href="/articles.html">Articles</a><a href="/#books">Books</a></div></nav><main class="wrap"><h1>Which Access Control Model Fits You? RBAC, ABAC or ReBAC</h1>
+<p class="lead">Answer six quick questions to see which authorization model suits your situation. It runs in your browser, and nothing you choose is stored or sent anywhere.</p>
+<form id="qf" class="noprint"></form>
+<p><button class="btn" id="go" type="button">Show my result</button> <span id="msg" class="note" role="alert"></span></p>
+<div id="out" class="result" hidden aria-live="polite"></div>
+
+<h2>The three models in one minute</h2>
+<ul>
+<li><strong>RBAC (role-based):</strong> access comes from roles such as "Accounts Payable Clerk". Simple, easy to audit, but can grow into hundreds of roles.</li>
+<li><strong>ABAC (attribute-based):</strong> access is decided by policies over attributes of the user, the resource, the action and the context. Flexible, but needs reliable attribute data and good policy testing.</li>
+<li><strong>ReBAC (relationship-based):</strong> access follows relationships such as owner, member or "shared with". A natural fit for documents, projects and collaboration apps.</li>
+</ul>
+<p class="note">This tool is a simple guide to start a conversation, not a substitute for a design review. Most real systems combine models: roles for broad access, with attribute or relationship conditions on top.</p>
+<p>Read the full comparison in <a href="/rbac-vs-abac.html">RBAC vs ABAC: Choosing an Access Control Model</a>.</p>
+
+<script>
+var Q=[
+{t:"How stable are job functions in your organisation?",o:[["Stable and well defined",{r:2}],["A mix of stable and changing",{r:1,a:1}],["Highly dynamic, with many exceptions",{a:2}]]},
+{t:"Do access decisions depend on context, such as time, location, device or data classification?",o:[["No, who you are is enough",{r:1}],["Sometimes",{a:1}],["Often",{a:2}]]},
+{t:"Does access depend on relationships between people and objects, such as owner, team member or shared-with?",o:[["No",{}],["In some places",{b:1}],["Yes, it is core to the application",{b:2}]]},
+{t:"How many applications or services must enforce the same rules?",o:[["One",{r:1}],["A few",{}],["Many, including microservices and APIs",{a:1,many:1}]]},
+{t:"How closely must you explain who has access and why?",o:[["A simple periodic review is enough",{r:1}],["Regular audits",{r:1}],["Strict regulatory or customer audit",{strict:1}]]},
+{t:"How much capacity do you have to maintain policies and data?",o:[["A small team, limited time",{r:1,small:1}],["A moderate team",{}],["A dedicated team",{a:1,b:1}]]}
+];
+var MAX={r:6,a:6,b:3};
+var NAMES={r:"RBAC (role-based)",a:"ABAC (attribute-based)",b:"ReBAC (relationship-based)"};
+var TXT={
+r:"Start with roles. They are simple to explain and audit. Keep the role catalogue governed with clear owners and regular reviews so it does not grow out of control.",
+a:"Express your rules as policies over attributes. This handles context well, but only if your attribute data is accurate and your policies are versioned, reviewed and tested.",
+b:"Model access through relationships such as owner, member and shared-with. This suits collaboration-style applications, and needs a reliable store of relationship data."
+};
+var f=document.getElementById("qf");
+Q.forEach(function(q,i){
+ var fs=document.createElement("fieldset");
+ var lg=document.createElement("legend");lg.textContent=(i+1)+". "+q.t;fs.appendChild(lg);
+ q.o.forEach(function(o,j){
+  var l=document.createElement("label");
+  var inp=document.createElement("input");inp.type="radio";inp.name="q"+i;inp.value=j;
+  l.appendChild(inp);l.appendChild(document.createTextNode(o[0]));fs.appendChild(l);
+ });
+ f.appendChild(fs);
+});
+document.getElementById("go").onclick=function(){
+ var s={r:0,a:0,b:0},fl={};
+ for(var i=0;i<Q.length;i++){
+  var c=f.querySelector('input[name="q'+i+'"]:checked');
+  if(!c){document.getElementById("msg").textContent="Please answer question "+(i+1)+".";return;}
+  var p=Q[i].o[+c.value][1];
+  for(var k in p){ if(k==="r"||k==="a"||k==="b"){s[k]+=p[k];} else {fl[k]=1;} }
+ }
+ document.getElementById("msg").textContent="";
+ var order=["r","a","b"].sort(function(x,y){return (s[y]/MAX[y])-(s[x]/MAX[x]);});
+ var top=order[0],second=order[1];
+ var h='<h2>Suggested starting point: '+NAMES[top]+'</h2><p>'+TXT[top]+'</p>';
+ if(s[second]/MAX[second]>=0.5){h+='<p><strong>Consider combining it with '+NAMES[second]+'.</strong> '+TXT[second]+'</p>';}
+ h+='<h3>Your scores</h3>';
+ ["r","a","b"].forEach(function(k){
+  var pct=Math.round(100*s[k]/MAX[k]);
+  h+='<div class="row"><span>'+NAMES[k].split(" ")[0]+'</span><div class="bar"><span style="width:'+pct+'%"></span></div><span>'+s[k]+' of '+MAX[k]+'</span></div>';
+ });
+ var notes=[];
+ if(fl.many)notes.push("Because many services must enforce the same rules, keep decisions in one policy decision point so rules are defined once and enforced consistently.");
+ if(fl.strict)notes.push("With strict audit needs, log every access decision with enough detail to answer who had access, and why, months later.");
+ if(fl.small)notes.push("With a small team, keep the model simple and add conditions only where roles alone create real exceptions.");
+ if(notes.length){h+='<h3>Things to plan for</h3><ul>'+notes.map(function(n){return '<li>'+n+'</li>';}).join("")+'</ul>';}
+ h+='<p class="note">Want to go deeper? See <a href="https://www.amazon.com/dp/B0HP6WG78S" rel="noopener" target="_blank">Authorization &amp; Access Control Architecture</a> (Volume 3 of the series) on Amazon.</p>';
+ var o=document.getElementById("out");o.innerHTML=h;o.hidden=false;o.scrollIntoView({behavior:"smooth"});
+};
+</script>
+<div class="cta"><strong>Go deeper with the full series</strong><p>The Identity &amp; Access Management Architecture Series covers these topics in depth, with architecture patterns and exam-focused review.</p><a class="btn" href="/#books">Buy the books on Amazon</a></div></main><footer><div class="wrap">&copy; 2026 KushalGrid Press. Our ebooks are available exclusively on Amazon Kindle; buttons link to Amazon product pages. Articles and tools on this site are original educational content and are not excerpts from the books. Amazon and Kindle are trademarks of Amazon.com, Inc. or its affiliates.</div></footer></body></html>
