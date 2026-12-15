@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PEP, PDP, PIP and PAP: The Four Parts of Authorization Architecture | KushalGrid Press</title>
+<meta name="description" content="A plain-English guide to the policy enforcement, decision, information and administration points that make up a modern authorization architecture.">
+<link rel="canonical" href="https://kushalgridpress.github.io/pep-pdp-pip-pap-explained.html">
+<meta property="og:type" content="website"><meta property="og:title" content="PEP, PDP, PIP and PAP: The Four Parts of Authorization Architecture | KushalGrid Press"><meta property="og:description" content="A plain-English guide to the policy enforcement, decision, information and administration points that make up a modern authorization architecture."><meta property="og:url" content="https://kushalgridpress.github.io/pep-pdp-pip-pap-explained.html">
+<link rel="stylesheet" href="/style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "PEP, PDP, PIP and PAP: The Four Parts of Authorization Architecture", "description": "A plain-English guide to the policy enforcement, decision, information and administration points that make up a modern authorization architecture.", "author": {"@type": "Organization", "name": "KushalGrid Press"}, "datePublished": "2026-12-15", "dateModified": "2026-12-15", "mainEntityOfPage": "https://kushalgridpress.github.io/pep-pdp-pip-pap-explained.html"}</script></head>
+<body><nav><div class="wrap"><a class="brand" href="/">KushalGrid Press</a><a href="/tools.html">Free Tools</a><a href="/articles.html">Articles</a><a href="/#books">Books</a></div></nav><main class="wrap"><h1>PEP, PDP, PIP and PAP: The Four Parts of Authorization Architecture</h1><p class='meta'>By KushalGrid Prep Team &middot; 2026-12-15</p><p class="lead">If permission checks are scattered through your code, nobody can answer a simple question: who is allowed to do what, and why? A cleaner design splits authorization into four roles. Their names come from the XACML standard and are now widely used in access control architecture.</p>
+<h2>The four components</h2>
+<table><tr><th>Component</th><th>Full name</th><th>Job</th></tr>
+<tr><td><strong>PEP</strong></td><td>Policy Enforcement Point</td><td>Sits in front of the resource, asks for a decision, and enforces it</td></tr>
+<tr><td><strong>PDP</strong></td><td>Policy Decision Point</td><td>Evaluates the policy and returns permit or deny</td></tr>
+<tr><td><strong>PIP</strong></td><td>Policy Information Point</td><td>Supplies the attributes the decision needs, such as department or data classification</td></tr>
+<tr><td><strong>PAP</strong></td><td>Policy Administration Point</td><td>Where policies are written, reviewed, stored and versioned</td></tr></table>
+<h2>A simple example</h2>
+<p>A banking API receives a request to view an account. The gateway (the PEP) pauses the request and asks the PDP: may this user perform "view" on this account? The PDP loads the policy that the team maintains in the PAP, and asks the PIP for facts such as the user's role and the account's owner. It replies "permit" or "deny", and the gateway enforces the answer.</p>
+<h2>Why split things up?</h2>
+<ul>
+<li><strong>One place for rules.</strong> Change a policy once instead of editing ten services.</li>
+<li><strong>Testable.</strong> Policies can be tested and reviewed like any other critical code.</li>
+<li><strong>Auditable.</strong> Every decision can be logged in the same format.</li>
+</ul>
+<h2>Design choices that matter</h2>
+<ul>
+<li><strong>Fail closed.</strong> If the PDP cannot be reached, the safe default is usually deny, with a deliberate exception process for critical systems.</li>
+<li><strong>Cache carefully.</strong> Caching decisions improves speed, but long cache times mean revoked access lingers. Keep them short and make them explicit.</li>
+<li><strong>Trust the PEP's position.</strong> Enforcement must happen where it cannot be bypassed, not only in the user interface.</li>
+<li><strong>Log decisions.</strong> Record who asked, what was decided and which policy version applied.</li>
+</ul>
+<h2>You do not need every component as a separate product</h2>
+<p>In a small system the four roles may live in one library. What matters is that the roles stay <em>separate in design</em>, so you can grow, test and audit them later.</p><div class="cta"><strong>Go deeper</strong><p>This topic is covered in depth in <a href="https://www.amazon.com/dp/B0HP6WG78S" rel="noopener" target="_blank">Authorization &amp; Access Control Architecture</a> (Volume 3 of the Identity &amp; Access Management Architecture Series), available on Amazon Kindle.</p><a class="btn" href="https://www.amazon.com/dp/B0HP6WG78S" rel="noopener" target="_blank">Buy on Amazon</a> <a href="/#books">See the whole series</a></div></main><footer><div class="wrap">&copy; 2026 KushalGrid Press. Our ebooks are available exclusively on Amazon Kindle; buttons link to Amazon product pages. Articles and tools on this site are original educational content and are not excerpts from the books. Amazon and Kindle are trademarks of Amazon.com, Inc. or its affiliates.</div></footer></body></html>
