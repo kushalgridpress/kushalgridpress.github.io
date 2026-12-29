@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privileged Access Management: Why Buying a Vault Is Not Enough | KushalGrid Press</title>
+<meta name="description" content="Why a PAM tool alone does not secure privileged access, and the architectural questions to answer before and after you deploy one.">
+<link rel="canonical" href="https://kushalgridpress.github.io/privileged-access-management-beyond-the-vault.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Privileged Access Management: Why Buying a Vault Is Not Enough | KushalGrid Press"><meta property="og:description" content="Why a PAM tool alone does not secure privileged access, and the architectural questions to answer before and after you deploy one."><meta property="og:url" content="https://kushalgridpress.github.io/privileged-access-management-beyond-the-vault.html">
+<link rel="stylesheet" href="/style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Privileged Access Management: Why Buying a Vault Is Not Enough", "description": "Why a PAM tool alone does not secure privileged access, and the architectural questions to answer before and after you deploy one.", "author": {"@type": "Organization", "name": "KushalGrid Press"}, "datePublished": "2026-12-29", "dateModified": "2026-12-29", "mainEntityOfPage": "https://kushalgridpress.github.io/privileged-access-management-beyond-the-vault.html"}</script></head>
+<body><nav><div class="wrap"><a class="brand" href="/">KushalGrid Press</a><a href="/tools.html">Free Tools</a><a href="/articles.html">Articles</a><a href="/#books">Books</a></div></nav><main class="wrap"><h1>Privileged Access Management: Why Buying a Vault Is Not Enough</h1><p class='meta'>By KushalGrid Prep Team &middot; 2026-12-29</p><p class="lead">Privileged accounts can change everything: create users, read all data, switch off logging. Many organizations respond by buying a Privileged Access Management (PAM) product. A good product helps, but it solves only part of the problem.</p>
+<h2>What a PAM tool does well</h2>
+<ul>
+<li>Stores privileged credentials in a vault and rotates them.</li>
+<li>Records and controls privileged sessions.</li>
+<li>Provides workflows to request and approve elevated access.</li>
+</ul>
+<h2>What a tool cannot decide for you</h2>
+<ul>
+<li><strong>Which accounts are privileged.</strong> Domain admins are obvious. Cloud administrators, pipeline credentials and database owners are often missed.</li>
+<li><strong>Who owns each account.</strong> An account with no owner is an account nobody reviews.</li>
+<li><strong>How much access is too much.</strong> Standing administrator rights are the problem; a vault that protects standing rights still leaves them standing.</li>
+<li><strong>What happens in an emergency.</strong> A break-glass credential used at 2 a.m. needs a documented process, alerts and a review afterwards.</li>
+</ul>
+<h2>Five questions to ask about your own environment</h2>
+<ol>
+<li>Do we have a complete inventory of privileged accounts, including cloud and machine accounts?</li>
+<li>Does every one have a named owner and a business reason?</li>
+<li>Where can we replace permanent admin rights with just-in-time elevation that expires?</li>
+<li>Are non-human identities such as service accounts, keys and tokens covered, not only people?</li>
+<li>Could we show an auditor, within an hour, who used privileged access last month and why?</li>
+</ol>
+<h2>Start small</h2>
+<p>You do not have to cover everything at once. Pick the highest-impact accounts, such as the ones that control your directory and your cloud tenants, and apply ownership, vaulting and just-in-time access there first. Then expand outward.</p>
+<h2>Evidence matters as much as control</h2>
+<p>A control you cannot prove is a control that auditors, boards and insurers will not give you credit for. Design the evidence, such as logs, approvals and review records, at the same time as the control itself.</p><div class="cta"><strong>Go deeper</strong><p>This topic is covered in depth in <a href="https://www.amazon.com/dp/B0HS193SLK" rel="noopener" target="_blank">Privileged Access Management</a> (Volume 5 of the Identity &amp; Access Management Architecture Series), available on Amazon Kindle.</p><a class="btn" href="https://www.amazon.com/dp/B0HS193SLK" rel="noopener" target="_blank">Buy on Amazon</a> <a href="/#books">See the whole series</a></div></main><footer><div class="wrap">&copy; 2026 KushalGrid Press. Our ebooks are available exclusively on Amazon Kindle; buttons link to Amazon product pages. Articles and tools on this site are original educational content and are not excerpts from the books. Amazon and Kindle are trademarks of Amazon.com, Inc. or its affiliates.</div></footer></body></html>
